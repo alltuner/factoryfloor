@@ -12,12 +12,14 @@
   "devDependencies": {
     "@tailwindcss/cli": "^4.2.1",
     "daisyui": "^5.5.19",
-    "tailwindcss": "^4.2.1"
+    "tailwindcss": "^4.2.1",
+    "cf": "^1.2.0"
   },
   "dependencies": {
     "hugo-extended": "0.168.0"
   },
   "trustedDependencies": [
     "hugo-extended"
-  ]
+  ],
+  "packageManager": "bun@1.5.0"
 }
