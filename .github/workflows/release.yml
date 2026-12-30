@@ -318,7 +318,7 @@ jobs:
             version "${VERSION}"
             sha256 "${SHA256}"
 
-            url "${DMG_URL}"
+            url "https://github.com/alltuner/factoryfloor/releases/download/v#{version}/${DMG_NAME}"
             name "Factory Floor"
             desc "AI-powered development workspace"
             homepage "https://factory-floor.com/"
