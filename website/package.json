@@ -16,7 +16,7 @@
     "cf": "^1.2.0"
   },
   "dependencies": {
-    "hugo-extended": "0.168.0"
+    "hugo-extended": "0.172.2"
   },
   "trustedDependencies": [
     "hugo-extended"
