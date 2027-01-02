@@ -1,43 +1,69 @@
 ---
 title: Integritetspolicy
-date: 2026-03-16
+date: 2027-01-02
 translationKey: privacy
 ---
 
 ## Kortversionen
 
-Factory Floor samlar inte in personlig data. Din kod stannar på din dator. Vi samlar in anonyma kraschrapporter för att förbättra stabiliteten.
+Som standard skickar Factory Floor kraschrapporter och grundläggande användningsdata. Du kan stänga av båda i inställningarna. Din kod och dina projekts innehåll skickas inte avsiktligt.
 
 ## Applikationen
 
-Factory Floor är en inbyggd macOS-applikation som körs helt på din dator. Den:
+Factory Floor är en inbyggd macOS-applikation som körs på din dator. Den:
 
-- Skickar inte din kod, projektinnehåll eller terminalutdata till någon server
+- Skickar inte avsiktligt din kod, projektinnehåll eller terminalutdata till våra servrar
 - Kräver inget konto eller registrering
-- Spårar inte ditt beteende eller din aktivitet
-- Kommer inte åt filer utanför dina projektkataloger
 
-All projektdata (namn, kataloger, arbetsflödeskonfigurationer) lagras lokalt på din dator i `~/.config/factoryfloor/`.
+Din projektlista (namn, kataloger, arbetsflöden) lagras på din dator, i appens inställningar. Git-worktrees lagras i `~/.factoryfloor/worktrees/`.
+
+För att leta efter nya versioner hämtar appen listan över utgåvor från factory-floor.com.
 
 ## Kraschrapportering
 
-Factory Floor använder [Sentry](https://sentry.io/) för att samla in anonyma kraschrapporter. Detta hjälper oss att identifiera och åtgärda stabilitetsproblem, särskilt i den inbyggda terminalmotorn.
+Factory Floor använder [Sentry](https://sentry.io/) för att samla in kraschrapporter. Detta hjälper oss att hitta och åtgärda stabilitetsproblem, särskilt i den inbyggda terminalmotorn.
 
-**Vad som samlas in:**
+Kraschrapportering är på som standard, och appen frågar dig inte först. Stäng av den genom att öppna inställningarna, gå till ”Avancerat”, stänga av ”Kraschrapporter” och starta om appen.
+
+**Vad som skickas:**
 
 - Kraschstackspår och felmeddelanden
+- Appfrysningar (huvudtråden blockerad i mer än 5 sekunder)
 - Appversion och byggtyp (produktion eller utveckling)
-- macOS-version och hårdvaruarkitektur
-- Detektering av appfrysningar (huvudtråd blockerad >5 sekunder)
+- macOS-version, hårdvaruuppgifter, språk och region samt tidszon
+- En slumpmässig identifierare som Sentrys programvara skapar för installationen
+- Sessionsdata: när appen startar och avslutas, och om den kraschade
+- Senaste händelser före ett problem, vilket kan omfatta att appen blir aktiv eller inaktiv, nätverksändringar och adresserna till förfrågningar som appen själv gör (till exempel uppdateringskontrollen)
+- Misslyckade förfrågningar från appen själv, när en server svarar med ett fel
 
-**Vad som INTE samlas in:**
+Felmeddelanden och stackspår skickas som de är. De kan innehålla filsökvägar eller projektnamn, och en filsökväg kan innehålla ditt användarnamn.
 
-- Skärmdumpar eller terminalinnehåll
-- Filsökvägar, projektnamn eller kod
-- Personlig information (namn, e-postadresser, IP-adresser)
-- Tangenttryckningar, urklippsinnehåll eller surfaktivitet
+Appen bifogar inga skärmdumpar och registrerar inte tangenttryckningar eller urklippsinnehåll. Den lägger inte till ditt namn eller din e-postadress i rapporterna. Sentrys servrar tar emot din IP-adress, som vid alla webbförfrågningar.
 
-Kraschdata bearbetas av Sentry inom EU (Frankfurt). Du kan läsa [Sentrys integritetspolicy](https://sentry.io/privacy/).
+Kraschdata skickas till Sentrys EU-region. Du kan läsa [Sentrys integritetspolicy](https://sentry.io/privacy/).
+
+## Användningsdata
+
+Släppta versioner av Factory Floor skickar användningsdata till en [Umami](https://umami.is/)-server som vi själva driver, på meta.factory-floor.com.
+
+Det är på som standard, och appen frågar dig inte först. Stäng av det genom att öppna inställningarna, gå till ”Avancerat” och stänga av ”Användningsanalys”.
+
+**När det skickas:**
+
+- När appen startar
+- När du skapar eller arkiverar ett arbetsflöde
+- När du öppnar en terminal-, webbläsar- eller redigerarflik
+- När du slår på eller av Tmux-läget
+
+**Vad som skickas:**
+
+- Händelsens namn, inklusive typen av flik eller det nya värdet för Tmux-läget
+- Ett installations-ID: en slumpmässig identifierare som skapas första gången och sparas i appens inställningar. Den är inte kopplad till ditt namn eller något konto. Den är densamma i alla händelser, så att vi kan se att händelserna kommer från samma installation
+- Appversion, macOS-version och processorarkitektur
+- Språk och region
+- Skärmupplösning
+
+Inga projektnamn eller filinnehåll skickas. Servern tar emot din IP-adress, som vid alla webbförfrågningar.
 
 ## Tredjepartstjänster
 

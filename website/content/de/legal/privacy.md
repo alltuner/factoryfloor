@@ -1,43 +1,69 @@
 ---
 title: Datenschutzerklärung
-date: 2026-03-16
+date: 2027-01-02
 translationKey: privacy
 ---
 
 ## Kurzfassung
 
-Factory Floor sammelt keine personenbezogenen Daten. Dein Code bleibt auf deinem Rechner. Wir sammeln anonyme Absturzberichte zur Verbesserung der Stabilität.
+Standardmäßig sendet Factory Floor Absturzberichte und grundlegende Nutzungsdaten. Beides kannst du in den Einstellungen abschalten. Dein Code und deine Projektinhalte werden nicht absichtlich gesendet.
 
 ## Die Anwendung
 
-Factory Floor ist eine native macOS-Anwendung, die vollständig auf deinem Computer läuft. Sie:
+Factory Floor ist eine native macOS-Anwendung, die auf deinem Computer läuft. Sie:
 
-- Sendet weder deinen Code, Projektinhalte noch Terminal-Ausgaben an einen Server
+- Sendet weder deinen Code, Projektinhalte noch Terminal-Ausgaben absichtlich an unsere Server
 - Erfordert kein Konto oder Registrierung
-- Verfolgt weder dein Verhalten noch deine Aktivitäten
-- Greift nicht auf Dateien außerhalb deiner Projektverzeichnisse zu
 
-Alle Projektdaten (Namen, Verzeichnisse, Workstream-Konfigurationen) werden lokal auf deinem Computer in `~/.config/factoryfloor/` gespeichert.
+Deine Projektliste (Namen, Verzeichnisse, Workstreams) wird auf deinem Rechner in den Einstellungen der App gespeichert. Git-Worktrees werden in `~/.factoryfloor/worktrees/` gespeichert.
+
+Um nach neuen Versionen zu suchen, lädt die App die Liste der Releases von factory-floor.com herunter.
 
 ## Absturzberichte
 
-Factory Floor verwendet [Sentry](https://sentry.io/) zum Sammeln anonymer Absturzberichte. Dies hilft uns, Stabilitätsprobleme zu identifizieren und zu beheben, insbesondere in der integrierten Terminal-Engine.
+Factory Floor verwendet [Sentry](https://sentry.io/) zum Sammeln von Absturzberichten. Dies hilft uns, Stabilitätsprobleme zu finden und zu beheben, insbesondere in der integrierten Terminal-Engine.
 
-**Was gesammelt wird:**
+Absturzberichte sind standardmäßig aktiviert, und die App fragt dich vorher nicht. Zum Abschalten öffne die Einstellungen, gehe zu „Erweitert“, schalte „Absturzberichte“ aus und starte die App neu.
+
+**Was gesendet wird:**
 
 - Absturz-Stacktraces und Fehlermeldungen
+- App-Hänger (Hauptthread länger als 5 Sekunden blockiert)
 - App-Version und Build-Typ (Release oder Entwicklung)
-- macOS-Version und Hardware-Architektur
-- Erkennung von App-Hängern (Hauptthread blockiert >5 Sekunden)
+- macOS-Version, Hardware-Angaben, Sprache und Region sowie Zeitzone
+- Eine zufällige Kennung, die die Sentry-Software für die Installation erzeugt
+- Sitzungsdaten: wann die App startet und endet und ob sie abgestürzt ist
+- Letzte Ereignisse vor einem Problem, zum Beispiel dass die App aktiv oder inaktiv wird, Netzwerkänderungen und die Adressen von Anfragen, die die App selbst stellt (etwa die Update-Prüfung)
+- Fehlgeschlagene Anfragen der App selbst, wenn ein Server mit einem Fehler antwortet
 
-**Was NICHT gesammelt wird:**
+Fehlermeldungen und Stacktraces werden unverändert gesendet. Sie können Dateipfade oder Projektnamen enthalten, und ein Dateipfad kann deinen Benutzernamen enthalten.
 
-- Screenshots oder Terminal-Inhalte
-- Dateipfade, Projektnamen oder Code
-- Persönliche Informationen (Namen, E-Mail-Adressen, IP-Adressen)
-- Tastatureingaben, Zwischenablage-Inhalte oder Surfaktivitäten
+Die App hängt keine Screenshots an und zeichnet weder Tastatureingaben noch Inhalte der Zwischenablage auf. Sie fügt den Berichten weder deinen Namen noch deine E-Mail-Adresse hinzu. Die Server von Sentry erhalten deine IP-Adresse, wie bei jeder Web-Anfrage.
 
-Absturzdaten werden von Sentry innerhalb der EU (Frankfurt) verarbeitet. Du kannst [Sentrys Datenschutzerklärung](https://sentry.io/privacy/) einsehen.
+Absturzdaten gehen an die EU-Region von Sentry. Du kannst [Sentrys Datenschutzerklärung](https://sentry.io/privacy/) einsehen.
+
+## Nutzungsdaten
+
+Release-Versionen von Factory Floor senden Nutzungsdaten an einen [Umami](https://umami.is/)-Server, den wir selbst betreiben, unter meta.factory-floor.com.
+
+Das ist standardmäßig aktiviert, und die App fragt dich vorher nicht. Zum Abschalten öffne die Einstellungen, gehe zu „Erweitert“ und schalte „Nutzungsanalyse“ aus.
+
+**Wann gesendet wird:**
+
+- Wenn die App startet
+- Wenn du einen Workstream erstellst oder archivierst
+- Wenn du einen Terminal-, Browser- oder Editor-Tab öffnest
+- Wenn du den Tmux-Modus ein- oder ausschaltest
+
+**Was gesendet wird:**
+
+- Der Name des Ereignisses, einschließlich der Art des Tabs oder des neuen Werts des Tmux-Modus
+- Eine Installations-ID: eine zufällige Kennung, die beim ersten Mal erzeugt und in den Einstellungen der App gespeichert wird. Sie ist weder mit deinem Namen noch mit einem Konto verknüpft. Sie ist in jedem Ereignis dieselbe, sodass wir erkennen können, dass Ereignisse von derselben Installation stammen
+- App-Version, macOS-Version und Prozessorarchitektur
+- Sprache und Region
+- Bildschirmauflösung
+
+Es werden keine Projektnamen oder Dateiinhalte gesendet. Der Server erhält deine IP-Adresse, wie bei jeder Web-Anfrage.
 
 ## Drittanbieterdienste
 

@@ -1,43 +1,69 @@
 ---
 title: Privacy Policy
-date: 2026-03-16
+date: 2027-01-02
 translationKey: privacy
 ---
 
 ## The short version
 
-Factory Floor does not collect personal data. Your code stays on your machine. We collect anonymous crash reports to improve stability.
+By default, Factory Floor sends crash reports and basic usage data. You can turn both off in Settings. Your code and project contents are not sent on purpose.
 
 ## The application
 
-Factory Floor is a native macOS application that runs entirely on your computer. It does not:
+Factory Floor is a native macOS application that runs on your computer. It does not:
 
-- Send your code, project contents, or terminal output to any server
+- Send your code, project contents, or terminal output to our servers on purpose
 - Require an account or registration
-- Track your behavior or activity
-- Access files outside your project directories
 
-All project data (names, directories, workstream configurations) is stored locally on your machine in `~/.config/factoryfloor/`.
+Your project list (names, directories, workstreams) is stored on your machine, in the app's preferences. Git worktrees are stored in `~/.factoryfloor/worktrees/`.
+
+To look for new versions, the app downloads the list of releases from factory-floor.com.
 
 ## Crash reporting
 
-Factory Floor uses [Sentry](https://sentry.io/) to collect anonymous crash reports. This helps us identify and fix stability issues, especially in the embedded terminal engine.
+Factory Floor uses [Sentry](https://sentry.io/) to collect crash reports. This helps us find and fix stability problems, especially in the embedded terminal engine.
 
-**What is collected:**
+Crash reporting is on by default, and the app does not ask you first. To turn it off, open Settings, go to Advanced, turn off "Crash reports", and restart the app.
+
+**What is sent:**
 
 - Crash stack traces and error messages
+- App hangs (main thread blocked for more than 5 seconds)
 - App version and build type (release or development)
-- macOS version and hardware architecture
-- App hang detection (main thread blocked >5 seconds)
+- macOS version, hardware details, language and region, and time zone
+- A random identifier that Sentry's software creates for the installation
+- Session data: when the app starts and stops, and whether it crashed
+- Recent events before a problem, which may include the app becoming active or inactive, network changes, and the addresses of requests the app itself makes (such as the update check)
+- Failed requests the app itself makes, when a server answers with an error
 
-**What is NOT collected:**
+Error messages and stack traces are sent as they are. They can contain file paths or project names, and a file path can contain your user name.
 
-- Screenshots or terminal content
-- File paths, project names, or code
-- Personal information (names, emails, IP addresses)
-- Keystrokes, clipboard content, or browsing activity
+The app does not attach screenshots, and does not record keystrokes or clipboard contents. It does not add your name or email address to reports. Sentry's servers receive your IP address, as with any web request.
 
-Crash data is processed by Sentry in the EU (Frankfurt). You can review [Sentry's privacy policy](https://sentry.io/privacy/).
+Crash data goes to Sentry's EU region. You can read [Sentry's privacy policy](https://sentry.io/privacy/).
+
+## Usage data
+
+Release builds of Factory Floor send usage data to a [Umami](https://umami.is/) server that we host, at meta.factory-floor.com.
+
+It is on by default, and the app does not ask you first. To turn it off, open Settings, go to Advanced, and turn off "Usage analytics".
+
+**When it is sent:**
+
+- When the app starts
+- When you create or archive a workstream
+- When you open a terminal, browser, or editor tab
+- When you turn Tmux Mode on or off
+
+**What is sent:**
+
+- The name of the event, including the type of tab or the new Tmux Mode value
+- An installation ID: a random identifier created the first time and kept in the app's preferences. It is not linked to your name or to an account. It is the same in every event, so we can tell that events come from the same installation
+- App version, macOS version, and processor architecture
+- Language and region
+- Screen resolution
+
+No project names or file contents are sent. The server receives your IP address, as with any web request.
 
 ## Third-party services
 
