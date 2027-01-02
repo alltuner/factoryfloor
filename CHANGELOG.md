@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.1.80](https://github.com/alltuner/factoryfloor/compare/v0.1.79...v0.1.80) (2027-01-02)
+
+
+### Miscellaneous
+
+* name All Tuner Labs, S.L. as the copyright holder ([#507](https://github.com/alltuner/factoryfloor/issues/507)) ([@davidpoblador](https://github.com/davidpoblador)) ([99b5d1c](https://github.com/alltuner/factoryfloor/commit/99b5d1c96f4626637efbe9ee5608b93b32b02917))
+* **website:** deploy with cf instead of wrangler ([#504](https://github.com/alltuner/factoryfloor/issues/504)) ([@davidpoblador](https://github.com/davidpoblador)) ([bb210df](https://github.com/alltuner/factoryfloor/commit/bb210df483150fdb2fc75f27c3922ffca4564f94))
+* **website:** give English content its own directory ([#501](https://github.com/alltuner/factoryfloor/issues/501)) ([@davidpoblador](https://github.com/davidpoblador)) ([2d5aed3](https://github.com/alltuner/factoryfloor/commit/2d5aed31c3c149820fdb7c0acea7d1de8e333218))
+* **website:** replace deprecated Hugo language config keys ([#500](https://github.com/alltuner/factoryfloor/issues/500)) ([@davidpoblador](https://github.com/davidpoblador)) ([62efd7d](https://github.com/alltuner/factoryfloor/commit/62efd7d932bed10b6bd9b716056cdf4480693857))
+* **website:** stop tracking the generated stylesheet ([#502](https://github.com/alltuner/factoryfloor/issues/502)) ([@davidpoblador](https://github.com/davidpoblador)) ([3c8a73d](https://github.com/alltuner/factoryfloor/commit/3c8a73d9d2a2c6d247c4809fb0cec3eb235efdbe))
+
+
+### Documentation
+
+* say what Factory Floor sends in the privacy policy ([#509](https://github.com/alltuner/factoryfloor/issues/509)) ([@davidpoblador](https://github.com/davidpoblador)) ([b3b6fa3](https://github.com/alltuner/factoryfloor/commit/b3b6fa34ebcfda361bb5b1a6374488b44a0d71b4))
+
+
+### CI/CD
+
+* build the docs with just site and deploy with Wrangler ([#498](https://github.com/alltuner/factoryfloor/issues/498)) ([@davidpoblador](https://github.com/davidpoblador)) ([4d3f91a](https://github.com/alltuner/factoryfloor/commit/4d3f91a9b9dadb3a955237f817cf33b6b20b641c))
+* interpolate the version in the cask URL ([#506](https://github.com/alltuner/factoryfloor/issues/506)) ([@davidpoblador](https://github.com/davidpoblador)) ([c8b039f](https://github.com/alltuner/factoryfloor/commit/c8b039f6345ae1b51908b4eb3114794daca98948))
+* rebuild the website with the new appcast after a release ([#508](https://github.com/alltuner/factoryfloor/issues/508)) ([@davidpoblador](https://github.com/davidpoblador)) ([89c7a6c](https://github.com/alltuner/factoryfloor/commit/89c7a6cf41f685f3fd35c24e5c9bf0162ac1e89d))
+* write a cask that passes brew style ([#505](https://github.com/alltuner/factoryfloor/issues/505)) ([@davidpoblador](https://github.com/davidpoblador)) ([496a3c1](https://github.com/alltuner/factoryfloor/commit/496a3c1bdda5834c5080a4edf033a061ee4cd30c))
+
 ## [0.1.79](https://github.com/alltuner/factoryfloor/compare/v0.1.78...v0.1.79) (2026-07-30)
 
 
