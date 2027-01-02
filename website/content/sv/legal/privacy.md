@@ -58,7 +58,7 @@ Det är på som standard, och appen frågar dig inte först. Stäng av det genom
 **Vad som skickas:**
 
 - Händelsens namn, inklusive typen av flik eller det nya värdet för Tmux-läget
-- Ett installations-ID: en slumpmässig identifierare som skapas första gången och sparas i appens inställningar. Den är inte kopplad till ditt namn eller något konto. Den är densamma i alla händelser, så att vi kan se att händelserna kommer från samma installation
+- Ett installations-ID: en slumpmässig identifierare som skapas första gången appen skickar användningsdata och sparas i appens inställningar. Den är inte kopplad till ditt namn eller något konto. Den är densamma i alla händelser, så att vi kan se att händelserna kommer från samma installation
 - Appversion, macOS-version och processorarkitektur
 - Språk och region
 - Skärmupplösning

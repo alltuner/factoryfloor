@@ -58,7 +58,7 @@ Das ist standardmäßig aktiviert, und die App fragt dich vorher nicht. Zum Absc
 **Was gesendet wird:**
 
 - Der Name des Ereignisses, einschließlich der Art des Tabs oder des neuen Werts des Tmux-Modus
-- Eine Installations-ID: eine zufällige Kennung, die beim ersten Mal erzeugt und in den Einstellungen der App gespeichert wird. Sie ist weder mit deinem Namen noch mit einem Konto verknüpft. Sie ist in jedem Ereignis dieselbe, sodass wir erkennen können, dass Ereignisse von derselben Installation stammen
+- Eine Installations-ID: eine zufällige Kennung, die beim ersten Senden von Nutzungsdaten erzeugt und in den Einstellungen der App gespeichert wird. Sie ist weder mit deinem Namen noch mit einem Konto verknüpft. Sie ist in jedem Ereignis dieselbe, sodass wir erkennen können, dass Ereignisse von derselben Installation stammen
 - App-Version, macOS-Version und Prozessorarchitektur
 - Sprache und Region
 - Bildschirmauflösung

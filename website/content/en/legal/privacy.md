@@ -44,7 +44,7 @@ Crash data goes to Sentry's EU region. You can read [Sentry's privacy policy](ht
 
 ## Usage data
 
-Release builds of Factory Floor send usage data to a [Umami](https://umami.is/) server that we host, at meta.factory-floor.com.
+Release builds of Factory Floor send usage data to an [Umami](https://umami.is/) server that we host, at meta.factory-floor.com.
 
 It is on by default, and the app does not ask you first. To turn it off, open Settings, go to Advanced, and turn off "Usage analytics".
 
@@ -58,7 +58,7 @@ It is on by default, and the app does not ask you first. To turn it off, open Se
 **What is sent:**
 
 - The name of the event, including the type of tab or the new Tmux Mode value
-- An installation ID: a random identifier created the first time and kept in the app's preferences. It is not linked to your name or to an account. It is the same in every event, so we can tell that events come from the same installation
+- An installation ID: a random identifier created the first time the app sends usage data, and kept in the app's preferences. It is not linked to your name or to an account. It is the same in every event, so we can tell that events come from the same installation
 - App version, macOS version, and processor architecture
 - Language and region
 - Screen resolution

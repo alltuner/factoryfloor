@@ -58,7 +58,7 @@ Està activat per defecte, i l'aplicació no t'ho pregunta abans. Per desactivar
 **Què s'envia:**
 
 - El nom de l'esdeveniment, incloent-hi el tipus de pestanya o el nou valor del mode Tmux
-- Un identificador d'instal·lació: un identificador aleatori que es crea la primera vegada i es desa a les preferències de l'aplicació. No està vinculat al teu nom ni a cap compte. És el mateix en tots els esdeveniments, de manera que podem saber que provenen de la mateixa instal·lació
+- Un identificador d'instal·lació: un identificador aleatori que es crea la primera vegada que l'aplicació envia dades d'ús i es desa a les preferències de l'aplicació. No està vinculat al teu nom ni a cap compte. És el mateix en tots els esdeveniments, de manera que podem saber que provenen de la mateixa instal·lació
 - Versió de l'aplicació, versió de macOS i arquitectura del processador
 - Idioma i regió
 - Resolució de pantalla

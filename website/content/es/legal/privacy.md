@@ -58,7 +58,7 @@ Está activado por defecto, y la aplicación no te pregunta antes. Para desactiv
 **Qué se envía:**
 
 - El nombre del evento, incluido el tipo de pestaña o el nuevo valor del modo Tmux
-- Un identificador de instalación: un identificador aleatorio que se crea la primera vez y se guarda en las preferencias de la aplicación. No está vinculado a tu nombre ni a ninguna cuenta. Es el mismo en todos los eventos, de modo que podemos saber que proceden de la misma instalación
+- Un identificador de instalación: un identificador aleatorio que se crea la primera vez que la aplicación envía datos de uso y se guarda en las preferencias de la aplicación. No está vinculado a tu nombre ni a ninguna cuenta. Es el mismo en todos los eventos, de modo que podemos saber que proceden de la misma instalación
 - Versión de la aplicación, versión de macOS y arquitectura del procesador
 - Idioma y región
 - Resolución de pantalla
