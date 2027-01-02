@@ -343,12 +343,10 @@ jobs:
             -f content="$(echo "$CASK_CONTENT" | base64)" \
             -f sha="$CASK_SHA"
 
-      - name: Trigger website deploy
-        continue-on-error: true
+      - name: Rebuild the website with this release's appcast
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh workflow run deploy-website.yml
+          DEPLOY_HOOK_URL: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
+        run: curl -fsS -X POST "$DEPLOY_HOOK_URL" > /dev/null
 
       - name: Clean up keychain
         if: always()
