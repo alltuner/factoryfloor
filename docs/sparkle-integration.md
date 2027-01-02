@@ -225,10 +225,13 @@ simplified: we only need one channel and one item (the latest release).
 ### 7. Appcast Hosting
 
 The appcast is hosted on the website at `factory-floor.com/appcast.xml`.
-The deploy-website workflow downloads the appcast from the latest GitHub
-release and includes it in the static site. This ensures the feed URL
-only updates after assets are fully uploaded, avoiding a race condition
-with the GitHub `releases/latest/` redirect.
+The site build (`just site` in `website/`, run by Cloudflare Workers Builds)
+downloads the appcast from the latest GitHub release and includes it in the
+static site. After the release job uploads the DMG and the appcast, it calls a
+Workers Builds deploy hook (the `CLOUDFLARE_DEPLOY_HOOK_URL` secret), so the
+site rebuilds with the new appcast. The feed URL therefore updates only after
+the assets are fully uploaded, which avoids a race with the GitHub
+`releases/latest/` redirect.
 
 ### 8. Appcast Generation Script
 
